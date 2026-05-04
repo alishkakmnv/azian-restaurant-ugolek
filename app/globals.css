@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Restaurant Template Color Palette */
+  --background: #F5EDE0; /* Warm cream */
+  --foreground: #2A2420; /* Charcoal warm */
+  --card: #E8DCC8; /* Soft beige */
+  --card-foreground: #2A2420;
+  --popover: #F5EDE0;
+  --popover-foreground: #2A2420;
+  --primary: #C65D3D; /* Deep terracotta */
+  --primary-foreground: #FFFFFF;
+  --secondary: #5C6B4F; /* Forest sage */
+  --secondary-foreground: #FFFFFF;
+  --muted: #E8DCC8;
+  --muted-foreground: rgba(42, 36, 32, 0.7);
+  --accent: #8B3A1F; /* Burnt sienna */
+  --accent-foreground: #FFFFFF;
+  --destructive: #C65D3D;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(42, 36, 32, 0.15);
+  --input: #F5EDE0;
+  --ring: #C65D3D;
+  --radius: 1rem;
+  
+  /* Custom restaurant colors */
+  --cream: #F5EDE0;
+  --terracotta: #C65D3D;
+  --sienna: #8B3A1F;
+  --sage: #5C6B4F;
+  --charcoal: #2A2420;
+  --beige: #E8DCC8;
+  --whatsapp: #25D366;
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), 'Fraunces', Georgia, serif;
+  --font-script: var(--font-caveat), 'Caveat', cursive;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  
+  /* Custom colors for Tailwind */
+  --color-cream: var(--cream);
+  --color-terracotta: var(--terracotta);
+  --color-sienna: var(--sienna);
+  --color-sage: var(--sage);
+  --color-charcoal: var(--charcoal);
+  --color-beige: var(--beige);
+  --color-whatsapp: var(--whatsapp);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-cream text-charcoal;
+  }
+}
+
+/* Paper texture overlay */
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Hand-drawn underline */
+.hand-drawn-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.hand-drawn-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M0,5 Q25,0 50,5 T100,5' fill='none' stroke='%23C65D3D' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Organic blob shape */
+.blob-shape {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--beige);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--terracotta);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sienna);
+}
+
+/* Hide scrollbar for category tabs */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
