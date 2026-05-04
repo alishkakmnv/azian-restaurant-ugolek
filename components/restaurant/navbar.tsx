@@ -1,14 +1,14 @@
 "use client"
-
+ 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { TEMPLATE_DATA } from "@/lib/template-data"
-
+ 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-
+ 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
@@ -16,7 +16,7 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
-
+ 
   return (
     <>
       <motion.nav
@@ -37,11 +37,11 @@ export function Navbar() {
                 {TEMPLATE_DATA.brand.name}
               </span>
             </a>
-
+ 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-8">
               {TEMPLATE_DATA.nav.links.map((link) => (
-                
+                <a
                   key={link.label}
                   href={link.href}
                   className="text-charcoal/80 hover:text-terracotta transition-colors font-medium"
@@ -50,7 +50,7 @@ export function Navbar() {
                 </a>
               ))}
             </div>
-
+ 
             {/* Right Side */}
             <div className="hidden md:flex items-center gap-4">
               <motion.a
@@ -64,7 +64,7 @@ export function Navbar() {
                 Забронировать
               </motion.a>
             </div>
-
+ 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(true)}
@@ -76,7 +76,7 @@ export function Navbar() {
           </div>
         </div>
       </motion.nav>
-
+ 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
@@ -99,7 +99,7 @@ export function Navbar() {
                   <X className="w-6 h-6" />
                 </button>
               </div>
-
+ 
               <nav className="flex flex-col items-center justify-center flex-1 gap-8">
                 {TEMPLATE_DATA.nav.links.map((link, index) => (
                   <motion.a
@@ -114,7 +114,7 @@ export function Navbar() {
                     {link.label}
                   </motion.a>
                 ))}
-
+ 
                 <motion.a
                   href="#booking"
                   initial={{ opacity: 0, y: 20 }}
@@ -130,7 +130,7 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-
+ 
       {/* Mobile Sticky CTA */}
       <motion.div
         initial={{ y: 100 }}
@@ -138,7 +138,7 @@ export function Navbar() {
         transition={{ delay: 1, duration: 0.5 }}
         className="md:hidden fixed bottom-0 left-0 right-0 z-50 p-4 bg-cream/95 backdrop-blur-sm border-t border-charcoal/10"
       >
-        
+        <a
           href="#booking"
           className="block w-full bg-terracotta text-white text-center py-3.5 rounded-full font-medium 
             shadow-lg active:bg-sienna transition-colors"
@@ -149,3 +149,4 @@ export function Navbar() {
     </>
   )
 }
+ 
