@@ -41,7 +41,7 @@ export function Navbar() {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-8">
               {TEMPLATE_DATA.nav.links.map((link) => (
-                <a
+                
                   key={link.label}
                   href={link.href}
                   className="text-charcoal/80 hover:text-terracotta transition-colors font-medium"
@@ -53,7 +53,6 @@ export function Navbar() {
 
             {/* Right Side */}
             <div className="hidden md:flex items-center gap-4">
-              <span className="text-sm text-charcoal/60">RU / KZ</span>
               <motion.a
                 href="#booking"
                 whileHover={{ scale: 1.05 }}
@@ -127,10 +126,6 @@ export function Navbar() {
                   Забронировать
                 </motion.a>
               </nav>
-
-              <div className="text-center text-charcoal/60">
-                RU / KZ
-              </div>
             </div>
           </motion.div>
         )}
@@ -143,7 +138,7 @@ export function Navbar() {
         transition={{ delay: 1, duration: 0.5 }}
         className="md:hidden fixed bottom-0 left-0 right-0 z-50 p-4 bg-cream/95 backdrop-blur-sm border-t border-charcoal/10"
       >
-        <a
+        
           href="#booking"
           className="block w-full bg-terracotta text-white text-center py-3.5 rounded-full font-medium 
             shadow-lg active:bg-sienna transition-colors"
