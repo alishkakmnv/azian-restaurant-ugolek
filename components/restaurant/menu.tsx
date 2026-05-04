@@ -127,7 +127,7 @@ export function Menu() {
                   </p>
                   <div className="flex items-center justify-between">
                     <span className="font-serif italic text-terracotta text-lg">
-                      {item.price} ₸/₽
+                      {item.price}
                     </span>
                     <motion.button
                       whileHover={{ scale: 1.1 }}
